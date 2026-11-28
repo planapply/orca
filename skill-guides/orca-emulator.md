@@ -88,7 +88,10 @@ and retry.
   Mac's current layout and restores it when the helper stops.
 - The pane and the CLI share one stream and one helper, so closing the pane can stop the
   stream.
-- Run `kill` when you are done. A helper left running holds the device until Orca quits.
+- When you are done, run `shutdown` for a simulator that was `shutdown` in `devices` before you
+  attached: `attach` booted it, and `kill` would leave it booted with nothing tracking it, so
+  neither closing the pane nor quitting Orca powers it off. Run `kill` for a simulator that was
+  already booted. A helper left running holds the device until Orca quits.
 - The iOS backend drives private simulator APIs, so an Xcode update can change its behavior.
 - While Xcode's Device Hub is running, the simulator drops Orca's touch and keyboard input, so
   `tap`, `type`, and `gesture` fail with `emulator_input_blocked`. Quit Device Hub, which shuts
@@ -107,7 +110,7 @@ ORCA emulator type "user@example.com" --json
 ORCA emulator button home --json
 ORCA emulator ax --json
 ORCA emulator exec --command "ca-debug blended on" --json
-ORCA emulator kill --device "iPhone 16 Pro" --json
+ORCA emulator shutdown --device "iPhone 16 Pro" --json
 ```
 
 See also: `orca-emulator-android` for Android devices, `orca-cli` for terminals, worktrees,

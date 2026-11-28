@@ -99,7 +99,10 @@ commands target it. Pass a selector only to override that or reach a second devi
   `adb shell input text`, which takes US-ASCII on one line only.
 - `gesture` is a straight swipe between the first and last point, so it fits scrolling and
   swiping but not a true multi-touch path.
-- Run `kill` when you are done. A helper left running holds the device until Orca quits.
+- When you are done, run `shutdown` for an AVD that was `shutdown` in `devices` before you
+  attached: `attach` started it, and `kill` would leave it running with nothing tracking it.
+  Run `kill` for an emulator that was already running and for a physical device, which
+  `shutdown` cannot power off. A helper left running holds the device until Orca quits.
 
 ## Examples
 
